@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        AgriProfit AI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/predict-page">
+            Predict
+        </a>
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<!-- RESULT SECTION -->
+
+<section class="result-page">
+
+    <div class="result-card">
+
+        <div class="result-top">
+
+            <p class="result-label">
+                Predicted Profit
+            </p>
+
+            <h1>
+                ₹{{ profit }}
+            </h1>
+
+        </div>
+
+        <div class="risk-box">
+
+            <h2>
+                {{ risk }}
+            </h2>
+
+            <p>
+                {{ recommendation }}
+            </p>
+
+        </div>
+
+        <div class="result-actions">
+
+            <a href="/predict-page"
+               class="result-btn">
+
+                Predict Again
+
+            </a>
+
+            <a href="/dashboard"
+               class="result-btn secondary-btn">
+
+                View Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Predict Profit</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        AgriProfit AI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/predict-page">
+            Predict
+        </a>
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<!-- PREDICT SECTION -->
+
+<section class="predict-layout">
+
+    <div class="predict-text">
+
+        <h1>
+            Crop Profit Prediction
+        </h1>
+
+        <p>
+            Enter agricultural details and let AI estimate
+            farming profitability using predictive analytics
+            and machine learning.
+        </p>
+
+    </div>
+
+    <!-- FORM -->
+
+    <div class="form-card">
+
+        <h2>
+            Enter Crop Details
+        </h2>
+
+        <form action="/predict"
+              method="POST">
+
+            <input type="text"
+                name="city"
+                placeholder="Enter City"
+                required>
+
+            <input type="number"
+                   name="area"
+                   placeholder="Land Area"
+                   required>
+
+            <input type="number"
+                   name="fertilizer"
+                   placeholder="Fertilizer Cost"
+                   required>
+
+            <input type="number"
+                   name="labor"
+                   placeholder="Labor Cost"
+                   required>
+
+            <select name="crop">
+
+                <option>Wheat</option>
+                <option>Rice</option>
+                <option>Corn</option>
+
+            </select>
+
+            <button type="submit">
+
+                Predict Profit
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+</body>
+</html>

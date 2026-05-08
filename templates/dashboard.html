@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        AgriProfit AI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/predict-page">
+            Predict
+        </a>
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<section class="dashboard">
+
+    <h1 class="dashboard-title">
+        Agricultural Analytics Dashboard
+    </h1>
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h3>Total Predictions</h3>
+
+            <h2>{{ profits|length }}</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Average Profit</h3>
+
+            <h2>
+                ₹{{ (profits|sum / profits|length)|round(2)
+                if profits|length > 0 else 0 }}
+            </h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Most Profitable Crop</h3>
+
+            <h2>{{ best_crop }}</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Highest Profit</h3>
+
+            <h2>₹{{ highest_profit }}</h2>
+
+        </div>
+
+    </div>
+
+    <!-- CHART -->
+
+    <div class="panel">
+
+        <h2>Profit Analytics</h2>
+
+        <canvas id="profitChart"></canvas>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="panel">
+
+        <h2>Prediction History</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Crop</th>
+                <th>Rainfall</th>
+                <th>Area</th>
+                <th>Profit</th>
+
+            </tr>
+
+            {% for row in records %}
+
+            <tr>
+
+                <td>{{ row[1] }}</td>
+
+                <td>{{ row[2] }}</td>
+
+                <td>{{ row[3] }}</td>
+
+                <td>₹{{ row[6] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</section>
+
+<script>
+
+const crops = {{ crops | tojson }};
+const profits = {{ profits | tojson }};
+
+new Chart(document.getElementById('profitChart'), {
+
+    type: 'line',
+
+    data: {
+
+        labels: crops,
+
+        datasets: [{
+
+            label: 'Profit Trend',
+
+            data: profits,
+
+            borderColor: '#4ade80',
+
+            backgroundColor: 'rgba(74,222,128,0.1)',
+
+            tension:0.4,
+
+            fill:true
+
+        }]
+    }
+
+});
+
+</script>
+
+</body>
+</html>
